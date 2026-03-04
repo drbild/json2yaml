@@ -1,31 +1,50 @@
-#!/usr/bin/env python
-try:
-    from setuptools import setup
-except ImportError:
-    from distutils.core import setup
+from setuptools import setup
 
-from os.path import join as pjoin
+with open("README.md", encoding="utf-8") as fh:
+    long_description = fh.read()
 
 setup(
-    name = 'json2yaml',
-    version = '1.2.1-SNAPSHOT',
-    author = 'David R. Bild',
-    author_email = 'david@davidbild.org',
-    keywords = 'yaml json converter ordered order preserving',
-    url = 'https://github.com/drbild/json2yaml',
-    description = 'Convert JSON to YAML or vice versa, while'
-                  ' preserving the order of associative arrays.',
-    classifiers = [
-        'License :: OSI Approved :: Apache Software License',
-        'Programming Language :: Python',
+    name="yaml-json-cli",
+    version="1.0.0",
+    author="ENERGENAI LLC",
+    author_email="tiamat@tiamat.live",
+    description="Bidirectional YAML ↔ JSON converter CLI and library",
+    long_description=long_description,
+    long_description_content_type="text/markdown",
+    url="https://github.com/toxfox69/yaml-json-cli",
+    py_modules=["yaml_json_converter"],
+    python_requires=">=3.8",
+    install_requires=[
+        "pyyaml>=6.0",
     ],
-    scripts = [
-        pjoin('bin', 'json2yaml'),
-        pjoin('bin', 'yaml2json')
+    extras_require={
+        "dev": [
+            "pytest>=7.0",
+            "pytest-cov>=4.0",
+        ]
+    },
+    entry_points={
+        "console_scripts": [
+            "yaml-json-cli=yaml_json_converter:main",
+        ]
+    },
+    classifiers=[
+        "Programming Language :: Python :: 3",
+        "Programming Language :: Python :: 3.8",
+        "Programming Language :: Python :: 3.9",
+        "Programming Language :: Python :: 3.10",
+        "Programming Language :: Python :: 3.11",
+        "Programming Language :: Python :: 3.12",
+        "License :: OSI Approved :: MIT License",
+        "Operating System :: OS Independent",
+        "Topic :: Utilities",
+        "Topic :: Text Processing :: Markup",
+        "Environment :: Console",
     ],
-    install_requires = [
-        'pyyaml',
-        'pyaml',
-        'docopt'
-    ]
+    keywords="yaml json converter cli data transformation",
+    license="MIT",
+    project_urls={
+        "Bug Tracker": "https://github.com/toxfox69/yaml-json-cli/issues",
+        "Source": "https://github.com/toxfox69/yaml-json-cli",
+    },
 )
